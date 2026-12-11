@@ -101,7 +101,7 @@ export const projects: Project[] = (
       techStack: ["HTML", "Tailwind CSS", "TypeScript"],
       githubUrl: "https://github.com/FrostBlazeX/Frontpage",
       liveUrl: "https://frontpage-tau.vercel.app/app",
-      featured: true,
+      featured: false,
       image: "/projects/front-page.jpg",
       year: 2026,
       category: "Web Application",
