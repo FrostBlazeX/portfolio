@@ -6,7 +6,7 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "Evan Ohemi",
-  title: "Frontend Developer",
+  title: "Frontend Developer expanding into AI/LLM engineering",
   shortBio:
-    "I build responsive, user-focused web applications with modern frontend technologies, focusing on performance, accessibility, and clean user experiences.",
+    "React and Next.js are home base. Lately I've been taking LLM features all the way to production — evaluated, observable, guarded, and deployed — and building real projects as I go.",
 };

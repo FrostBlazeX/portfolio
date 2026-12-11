@@ -22,10 +22,76 @@ export type ProjectCategory =
   | "Landing Page"
   | "Travel"
   | "Web Application"
-  | "Clone";
+  | "Clone"
+  | "AI Engineering";
 
 export const projects: Project[] = (
   [
+        {
+      name: "Frost Arena RAG",
+      slug: "frost-arena-rag",
+      description:
+        "Production RAG service — hybrid retrieval, reranking, guardrails, and a CI eval gate.",
+      longDescription:
+        "A production-grade Retrieval-Augmented Generation service answering questions over a venue knowledge base. Hybrid retrieval — dense pgvector search plus Postgres full-text, fused with Reciprocal Rank Fusion — and an LLM listwise reranker lift retrieval from MRR 0.68 to 0.85 (hit-rate@5 71% → 90%). Every answer passes input and output guardrails (a prompt-injection gate and a grounding check), is traced end-to-end in Langfuse, and is held to a re-runnable Promptfoo eval suite that gates CI. Deployed on Render; it's the backend behind the Frost Workbench chat UI.",
+      techStack: ["FastAPI", "Python", "Postgres / pgvector", "Groq", "Langfuse", "Promptfoo", "Render"],
+      githubUrl: "https://github.com/FrostBlazeX/frost-arena-rag",
+      liveUrl: "https://frost-workbench.vercel.app/",
+      featured: true,
+      image: "/projects/frost-workbench-chat.png",
+      year: 2026,
+      category: "AI Engineering",
+      highlights: [
+        "Hybrid dense + keyword retrieval fused with Reciprocal Rank Fusion",
+        "LLM reranker lifting retrieval MRR 0.68 → 0.85",
+        "Input and output guardrails on every answer",
+        "Promptfoo eval suite gating CI",
+        "End-to-end Langfuse tracing (latency, tokens, cost)",
+      ],
+      features: [
+        "Ask questions over a venue knowledge base",
+        "Streaming answers with cited sources",
+        "Graceful refusal of off-topic or unsafe questions",
+      ],
+      challenges: [
+        "Measuring retrieval honestly with a hostile 321-doc corpus",
+        "Choosing the reranker on evidence — 20B matched 120B at 3–4× the speed",
+        "Keeping guardrail refusals stable enough to gate CI deterministically",
+      ],
+    },
+    {
+      name: "GitHub Repos Agent",
+      slug: "github-repos-agent",
+      description:
+        "Multi-agent system — a supervisor routing to specialists, built hand-rolled and in LangGraph.",
+      longDescription:
+        "A tool-using agent over a GitHub-repositories database, evolved into a multi-agent system: a supervisor plans the work and routes to retriever and analyst specialists. Built twice — hand-rolled in plain Python, then re-expressed as a LangGraph StateGraph — and validated by a single shared orchestration eval covering routing, task decomposition, and safe termination. It streams each step as a live tool-call timeline into the Frost Workbench UI. Structured outputs (Pydantic), input/output guardrails, Langfuse tracing, deployed on Render.",
+      techStack: ["FastAPI", "Python", "SQLite", "LangGraph", "Pydantic", "Groq", "Langfuse", "Render"],
+      githubUrl: "https://github.com/FrostBlazeX/github-repos-api",
+      liveUrl: "https://frost-workbench.vercel.app/agent",
+      featured: true,
+      image: "/projects/frost-workbench-agent.png",
+      year: 2026,
+      category: "AI Engineering",
+      highlights: [
+        "Supervisor + specialists orchestration (planner, retriever, analyst)",
+        "Built hand-rolled and in LangGraph behind one shared eval",
+        "Live tool-call timeline streamed to the UI",
+        "Turn-cap + fail-safe termination (no runaway loops)",
+        "Structured outputs with input/output guardrails",
+      ],
+      features: [
+        "Ask natural-language questions about a GitHub repo set",
+        "Watch the agent plan, route, and act step by step",
+        "Structured repository analysis (summary, topics, difficulty)",
+      ],
+      challenges: [
+        "Preventing runaway agent loops — a turn cap, demonstrated live",
+        "A provider tool-schema issue: optional params rejecting null",
+        "Writing an eval that tests orchestration, not answer prose",
+      ],
+    },
+
     {
       name: "Frontpage",
       slug: "front-page",
