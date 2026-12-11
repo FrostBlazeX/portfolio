@@ -10,8 +10,25 @@ import {
   SiSass,
   SiGit,
   SiVercel,
+  SiPython,
+  SiFastapi,
+  SiPostgresql,
+  SiSqlite,
 } from "react-icons/si";
-import { Accessibility, Blocks, Gauge, Smartphone } from "lucide-react";
+import {
+  Accessibility,
+  Blocks,
+  Gauge,
+  Smartphone,
+  ScanSearch,
+  Bot,
+  Workflow,
+  Sparkles,
+  FlaskConical,
+  Activity,
+  ShieldCheck,
+  Braces,
+} from "lucide-react";
 
 type SkillIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -26,13 +43,35 @@ export interface SkillCategory {
 }
 
 export const skills: SkillCategory[] = [
-  {
+    {
     category: "Languages",
     items: [
       { name: "JavaScript (ES6+)", icon: SiJavascript },
       { name: "TypeScript", icon: SiTypescript },
+      { name: "Python", icon: SiPython },
       { name: "HTML5", icon: SiHtml5 },
       { name: "CSS3", icon: SiCss },
+    ],
+  },
+    {
+    category: "AI / LLM Engineering",
+    items: [
+      { name: "FastAPI", icon: SiFastapi },
+      { name: "RAG & Semantic Search", icon: ScanSearch },
+      { name: "Multi-Agent Systems", icon: Bot },
+      { name: "LangGraph", icon: Workflow },
+      { name: "Prompt Engineering", icon: Sparkles },
+    ],
+  },
+  {
+    category: "LLM in Production",
+    items: [
+      { name: "Evaluation (Promptfoo)", icon: FlaskConical },
+      { name: "Observability (Langfuse)", icon: Activity },
+      { name: "Guardrails", icon: ShieldCheck },
+      { name: "Structured Outputs (Pydantic)", icon: Braces },
+      { name: "Postgres / pgvector", icon: SiPostgresql },
+      { name: "SQLite", icon: SiSqlite },
     ],
   },
   {
